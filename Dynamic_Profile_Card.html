@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Profile Card</title>
+    <style>
+        /* Basic styling */
+        #profileCard {
+            width: 300px;
+            padding: 20px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            text-align: center;
+            background-color: #f9f9f9;
+            transition: background-color 0,3 ease;
+        }
+
+        #profileCard img {
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Active status style */
+        .active-status {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div id="profileCard">
+        <img id="profileImage" src="https://placeholder.co/100x100" alt="Profile Image">
+        <h2 id="profileName">John Doe</h2>
+        <p id="profileRole">Software Developer</p>
+        <p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+        <button id="updateNameBtn">Update Name</button>
+        <button id="updateRoleBtn">Update Role</button>
+        <button id="toggleStatusBtn">Toggle Active Status</button>
+        <button id="changeImageBtn">Change Image</button>
+    </div>
+
+    <script>
+        // Task 1: Update Name
+        document.getElementById("updateNameBtn").addEventListener("click", function() {
+            const newName = prompt("Enter a new name:");
+            if (newName) {
+                document.getElementById("profileName").textContent = newName;
+            }
+        });
+
+        // Task 1: Update Role
+        document.getElementById("updateRoleBtn").addEventListener("click", function () {
+            const newRole = prompt("Enter a new role:");
+            if (newRole) {
+                document.getElementById("profileRole").textContent = newRole;
+            }
+        });
+
+        // Task 2: Toggle Active Status
+        document.getElementById("toggleStatusBtn").addEventListener("click", function() {
+            document.getElementById("profileCard").classList.toggle("active-status");
+        });
+
+        // Task 3 (Bonus): Change Profile Image
+        document.getElementid("changeImageBtn").addEventListener("click", function() {
+            const newImageUrl = prompt("Enter a new image URL:");
+            if (newImageUrl) {
+                document.getElementById("profileImage").src = newImageUrl;
+            }
+        });
+    </script>
+</body>
+</html>
